@@ -2,7 +2,7 @@ This code was a rough rip from the source, not directly compiled together using 
 
 Compile using this command.
 `g++ main.cpp -lsdl3 -lsdl3_image -lsdl3_ttf -O3 -march=native -fopenmp -g -Wno-stringop-overflow`
-replace g++ with your C++ compiler, get these SDL libraries.... -O3 IS REQUIRED and tbh its probably littered with warnings so good luck compiling it on a non g++, march and fopenmp are not required, so long as you don't need fast shaders. Now, here is the programming language summary. -g is simply a debug part and can be omitted, especially if your compiler doesn't support it.
+replace g++ with your C++ compiler, get these SDL libraries.... at least -O1 IS REQUIRED FOR USABLE SPEED, INCERASE IT FOR EVEN MORE and tbh its probably littered with warnings so good luck compiling it on a non g++, march and fopenmp are not required, so long as you don't need fast shaders. Now, here is the programming language summary. -g is simply a debug part and can be omitted, especially if your compiler doesn't support it.
 
 # Learning This Language
 
