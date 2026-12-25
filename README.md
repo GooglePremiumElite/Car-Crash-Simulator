@@ -48,16 +48,17 @@ Operators can be applied on arrays.
 
 ## Control Flow
 
+Unlike most other programming languages, Semicolons are mandatory after `if`, `while` and `for` statements/loops.
+
 ### `if` and `else`
 
 Conditions evaluate as integer truthiness, and branches take expressions or braced blocks:
-
 ```
 if x > 0 {
     x = x - 1;
 } else {
     x = 1;
-}
+};
 ```
 
 ### `while` and `for`
@@ -73,11 +74,11 @@ while n > 0 {
     if n == 2 {
         break;
     }
-}
+};
 
 for (int i = 0; i < 4; i = i + 1;) {
     x = x + i;
-}
+};
 ```
 
 ## Arrays and `size`
