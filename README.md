@@ -43,6 +43,9 @@ You can also convert values explicitly by placing a type in parentheses before a
 
 Standard arithmetic (`+`, `-`, `*`, `/`) and comparisons (`<`, `<=`, `>`, `>=`, `==`, `!=`, `===`, `!==`) work much like C-style languages, alongside `&` (and), `|` (or), and `!` (not).
 
+Operators can be applied on arrays.
+
+
 ## Control Flow
 
 ### `if` and `else`
