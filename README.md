@@ -18,7 +18,8 @@ int count = 1;
 You can pull in code from another file with `import` followed by the file path up to the newline:
 
 ```
-import stdlib.lang
+import std
+import test.mod
 ```
 
 ## Variables and Basic Types
