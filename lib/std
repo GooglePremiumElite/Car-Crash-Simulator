@@ -1,0 +1,314 @@
+void(char[] str)  print= {return;};
+int(char[] name, int x, int y, int w, int h) GenericButton = { return 0; };
+void(char[] name, int x, int y, int sz) GenericLabel = {return;};
+void(int x, int y, int w, int h) PushPopup = {return;};
+#make sure src has a persistant address... strange things may happen otherwise!
+void(char[] *src, int x, int y, int w, int h) GenericInputText = {return;};
+int[] STD_TO = (0,1);
+
+int BOMB = 1;
+int GUN = 2;
+int EQUIPABLE = 4;
+int HITBOMB = 8;
+int ENGINE = 16;
+int FLAMETHROWER = 32;
+int[]() GetMeshArray = {return STD_TO;};
+int(int meshHandle) ReadMeshFlag = {return 0;};
+void(int meshHandle, int ID) WriteMeshFlag = {return;};
+float(int meshHandle) ReadMeshTime = {return 0.0;};
+void(int meshHandle, float time) WriteMeshTime = {return;};
+float(int meshHandle) ReadMeshPower = {return 0.0;};
+void(int meshHandle, float power) WriteMeshPower = {return;};
+float(int meshHandle) ReadMeshGravity = {return 0.0;};
+void(int meshHandle, float gravity) WriteMeshGravity = {return;};
+
+#/add a mesh, call this, than delete
+#this function only supports adding mesh BECAUSE every other object is not as configurable.
+void(char[] category, char[] button, int handle) AddMeshButton = { return; };
+void(char[] name, char[] default, char[] *src) AddSetting = { return ; };
+int[2] mouse_position;
+int[2] window_size;
+int[3] mouse_click;
+float dt;
+int(char[] name) IsKeyPressed = {return 0;};
+
+
+struct Vertex {
+
+    float[3] position;
+    int *surface;
+    float[2] UV;
+    float[3] velocity;
+    float mass;
+    float friction;
+    float restitution;
+    float flammability;
+};
+
+struct Rope {
+    int A;
+    int B;
+    float stiff;
+    float damp;
+    float rest;
+};
+#Contacts are READ-ONLY. Writing to one will do nothing unless you want some scratchspace idk why you would. Contacts are meshonly... sorry but playerbodies if you REALLy need them you can do it yourself easily, ALSO they are very costly, so be careful.
+struct Contact {
+    int ID_1;
+    int ID_2;
+    float[3] position;
+    float[3] UV;
+};
+Contact STD_CONTACT;
+int(int ID) GetContactAmount = {return 0;};
+Contact(int ID, int c) readContact = {return STD_CONTACT;};
+
+void(int Handle) Delete = {
+    return;
+};
+void(int Rope) DeleteRope = {
+    return;
+};
+int() GetSelectedMesh = {return 0;};
+int() GetSelectedBody = {return 0;};
+
+#to actually read this is undefined, you may only use the given functions to read it (as in, having the pointer is allowed, dereferencing it, i will personally come and poop on you if you do it)
+#do NOT run this in update()
+int *(char[] s) LoadSurface = {return 0;}; 
+
+#other todo, Constrain(Mesh, Mesh, idx1[], idx2[]), LoadSurface(char[]);
+void(Rope a) RopeAdd = {return;};
+int() GetRopeCount = {return 0;};
+Rope STD_ROPE;
+Rope(int i) ReadRope = {return STD_ROPE};
+void(int i, Rope rope) WriteRope = {return;} ;
+
+
+
+void(int Handle) Reset = {return;};
+int(int meshHandle) GetVertexCount = {return 0;};
+int(int meshHandle) GetInitialVertexCount = {return GetVertexCount(meshHandle);};
+Vertex STD_VERTEX;
+Vertex(int meshHandle, int c) ReadVertex = {return STD_VERTEX};
+void(int meshHandle, int c, Vertex vertex) WriteVertex = {print("OUWQU"); return;};
+
+Vertex(int meshHandle, int c) ReadInitialVertex = {return STD_VERTEX};
+void(int meshHandle, int c, Vertex vertex) WriteInitialVertex = {return;};
+
+
+struct DistanceConstraint {
+    # i do not recommend modifying indexA or B but good luck!
+    int indexA;
+    int indexB;
+    float restLength;
+    float stiffness;
+    float damping; 
+};
+
+int(Vertex[] V, DistanceConstraint[] C, int[3][] T) AddMesh = {
+    return 0;
+};
+
+int(int meshHandle) GetDistanceConstraintCount = {return 0;};
+DistanceConstraint STD_CONSTRAINT;
+DistanceConstraint(int meshHandle, int c) ReadDistanceConstraint = {return STD_CONSTRAINT};
+void(int meshHandle, int c, DistanceConstraint vertex) WriteDistanceConstraint = {return;};
+
+
+struct BodyInput {
+    float[2] motion;
+    float[3] rotation_move;
+    int jump;
+    int equip;
+    int click;
+    int lequip;
+    int lclick;
+    int mclick;
+    int unit; # 0=NONE, 1=HARDWARE, 2=FORWARD, 3=CPU
+};
+#dont do a direct write to supplied inputs.motion write it scalarly pls?? idk
+struct Body {
+    int ID;
+    float[3] minP;
+    float[3] maxP;
+    float[3] velocity;
+    float[3] rotation;
+    float[3] angularVelocity;
+    float speed;
+    float jumpForce;
+    float buffness;
+    float mplrad;
+    float deadly_radius;
+    float currentGroundFriction;
+    float groundedTimer;
+    float walkCycleTime;
+    int firecount;
+    int *sprite;
+    BodyInput suppliedInputs;
+
+};
+int[] STD_thisisprobalreadydefinedbutimtolazytocheck;
+#easier to do it this way... + too birds and one stone!
+int[](int handle) ExtractOwnedMeshes = {return STD_thisisprobalreadydefinedbutimtolazytocheck;};
+void(int handle, int[] meshs) ReturnOwnedMesh = {return;};
+struct Fire {
+    
+    float[3] position;
+    float[3] velocity;
+    float[3] OGpos;
+    float radius;
+    float life;
+    float restitution;
+    int doubleme;
+};
+Fire STD_FIRE;
+#unlike for Body and Mesh, you cannot store indexes persistantly.
+int() GetFireCount = {return 0;};
+Fire(int idx) ReadFire = {return STD_FIRE;};
+void(int idx, Fire a) WriteFire = {return;};
+
+#write to this immediately as you get it, it'll always be at GetFireCount() BEFORE CALLED, GetFireCount()-1 AFTER.
+void() NewFire;
+
+
+Body STD_BODY;
+
+#thank god bodies have ID's... otherwise it would be GetBodyCount
+int[]() GetBodyArray = { return STD_TO; };
+Body(int bodyHandle) ReadPlayerBody = { return STD_BODY; };
+void(int bodyHandle, Body b) WritePlayerBody = { return; };
+void(int bodyHandle) Kill = { return; };
+
+#write to this immediately as you get it
+int() NewBody;
+
+
+#Unless your mad, always pair a pop with a push, IF YOU DON'T, your PC might like light on fire idk
+void() PopPopup = {return;};
+int(int x) abs = { return 0; };
+float(float x) sqrt = { return 0; };
+float(float x) sin = { return 0; };
+float(float x) cos = { return 0; };
+float(float x) tan = { return 0; };
+float(float x) asin = { return 0; };
+float(float x) acos = { return 0; };
+float(float x) atan = { return 0; };
+float(float y, float x) atan2 = { return 0; };
+float(float x) sinh = { return 0; };
+float(float x) cosh = { return 0; };
+float(float x) tanh = { return 0; };
+float(float x) exp = { return 0; };
+float(float x) ln = { return 0; };
+float(float x) log10 = { return 0; };
+float(float x, float base) log = { return 0; };
+float(float base, float exp) pow = { return 0; };
+float(float x) ceil = { return 0; };
+float(float x) floor = { return 0; };
+float(float x) round = { return 0; };
+float() rand = { return 0.0; };
+int(int min, int max) randInt = { return 0; };
+float(float val, float min, float max) clamp = { return 0.0; };
+float(float a, float b) min = { return 0.0; };
+float(float a, float b) max = { return 0.0; };
+float(float a, float b, float t) lerp = { return 0.0; };
+int(int val) seed = { return 0; };
+char[] STD_EMPTY_INVALID_INTERNAL_BUFFER="A";
+int(char[] str) atoi = { return 0; };
+float(char[] str) atof = { return 0.0; };
+char[](int val) itoa = { return STD_EMPTY_INVALID_INTERNAL_BUFFER; };
+char[](float val) ftoa = { return STD_EMPTY_INVALID_INTERNAL_BUFFER; };
+int[4] style_background = (170, 170, 170, 255);
+int[4] style_foreground = (255, 255, 255, 255);
+int[4] style_pressed = (204, 204, 204, 255);
+int[4] style_selected = (255, 0, 255, 255);
+int[4] style_aceil = (68, 68, 68, 255);
+
+struct Camera {
+    float[3] position;
+    float[3] rotation;
+    int* outputSurface;
+    int* depth;
+    char[] name;
+    float fov; 
+};
+
+int[2](int *surf) SurfaceDimensions = {return (0, 0);};
+Camera STD_CAM;
+Camera(char[] name) ReadCamera = {return STD_CAM;};
+void(char[] name, Camera o) WriteCamera = {return;};
+void(char[] name) NewCamera = {return;};
+
+#takes 3 arguments
+int SHADER_TINT = 0;
+int SHADER_GRAY = 1;
+int SHADER_BRIGHTNESS = 2;
+int SHADER_CONTRAST = 3;
+int SHADER_INVERT = 4;
+int SHADER_MULTIPLY = 5;
+int SHADER_SEPIA = 6;
+int SHADER_SATURATION = 7;
+int SHADER_GAMMA = 8;
+int SHADER_SWAP = 9;
+int SHADER_CHANNEL = 10;
+int SHADER_ISOLATE_RED = 11;
+int SHADER_POSTERIZE = 12;
+int SHADER_THRESHOLD = 13;
+int SHADER_DUOTONE = 14;
+int SHADER_THERMAL = 15;
+int SHADER_NIGHT_VISION = 16;
+int SHADER_SOLARIZE = 17;
+int SHADER_GAMEBOY = 18;
+int SHADER_VIGNETTE = 19;
+int SHADER_SPOTLIGHT = 20;
+int SHADER_GRADIENT = 21;
+int SHADER_SCANLINES = 22;
+int SHADER_GRID = 23;
+int SHADER_CHECKER = 24;
+int SHADER_DITHER = 25;
+int SHADER_GRAIN = 26;
+int SHADER_LETTERBOX = 27;
+int SHADER_SPLIT_GRAY = 28;
+int SHADER_CROSSHAIR = 29;
+int SHADER_STRIPES = 30;
+int SHADER_FRINGE = 31;
+int SHADER_SKY_STENCIL = 34;
+int SHADER_GROUND_STENCIL = 35;
+#more shaders will be in the next update
+void(char[] name) ClearShaders = {return;};
+void(char[] name, int shaderType, float[] args) NewShader = {return;};
+void(int mesh, int idx, int[3] indices) WriteTriangle = {return;};
+int[3](int mesh, int idx) ReadTriangle = {return (0, 0, 0);};
+int(int mesh) GetTriangleCount = {return 0;};
+
+int(char[] path, char[] mode) Open = {return -1;};
+char[](int handle, int maxBytes) Read = {return STD_EMPTY_INVALID_INTERNAL_BUFFER;};
+int(int handle, char[] data) Write = {return -1;};
+int(int handle) Close = {return -1;};
+
+#DO NOT DELETE THIS I BEG YOU
+C_INTERUPT;
+#THIS THING
+int(int meshHandle) MeshExists = {
+    int[] arr = GetMeshArray();
+    
+    for (int i = 0; i < size(arr); i = i + 1) {
+        if (arr[i] == meshHandle) {return 1;};
+    };
+    return 0;
+};
+
+int(int meshHandle) BodyExists = {
+    int[] arr = GetBodyArray();
+    
+    for (int i = 0; i < size(arr); i = i + 1) {
+        if (arr[i] == meshHandle) {return 1;};
+    };
+    return 0;
+};
+
+
+#TODO 
+#image modifying and screening
+
+#custom mesh for playerbodies are moved to next update a well as constraint and vertex and trianglee extraction now add the FFI functions
+#i would want more stuff but for now its ok
