@@ -4,7 +4,7 @@ replace g++ with your C++ compiler, get these SDL libraries.... -O3 IS REQUIRED 
 
 # Learning This Language
 
-This guide is for programmers who already know how code works and want to pick up how this language does things—including its syntax, types, arrays, functions, and a few distinctive behaviors.
+This guide is for programmers who already know how code works and want to pick up how this language does things, including its syntax, types, arrays, functions, and a few distinctive behaviors.
 
 ## Comments and Imports
 
