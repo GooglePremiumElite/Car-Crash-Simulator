@@ -82,7 +82,7 @@ for (int i = 0; i < 4; i = i + 1;) {
 ```
 
 ## Arrays and `size`
-
+Unfortunately, at this moment, array literals and string literals may not be empty. If you need an empty array, simply declare a sentinel array without defining it, zero initialization will make it empty.
 Fixed-size arrays declare a count in brackets, while flexible/dynamic arrays omit the count (`[]`). Tuple-like parenthesized lists `( ... )` and string literals `"..."` construct arrays:
 
 ```
